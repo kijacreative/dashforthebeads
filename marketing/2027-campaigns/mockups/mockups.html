@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dash for the Beads 2027 campaign mockups</title>
+<!-- Source for the 2027 campaign mockup PNGs. Render with: zsh marketing/2027-campaigns/mockups/render.sh -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=block">
+<style>
+:root{
+  --purple-50:#F5EDFD;--purple-200:#D2B2F6;--purple-500:#8224E3;--purple-600:#6C17C4;--purple-700:#55119C;--purple-800:#3E0C73;--purple-900:#2A0850;
+  --green-50:#EEF8EC;--green-400:#45AE36;--green-500:#2E9E1F;--green-600:#1B7A12;--gold-300:#F6E84F;--gold-400:#F2E21B;--gold-50:#FEFCE6;
+  --ink:#1C1622;--ink-700:#453D4D;--gray:#6E6875;--line:#E2DCD0;--paper:#FBF8F1;--paper-100:#F3EEE3;
+  --display:'Oswald','Arial Narrow',sans-serif;--body:'Source Sans 3',sans-serif;--accent:'Alfa Slab One',Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#888}
+body{font-family:var(--body);color:var(--ink);display:flex;flex-direction:column;gap:40px;align-items:flex-start;padding:40px}
+body.single{padding:0;gap:0;background:transparent}
+body.single .art:not(.on){display:none}
+.art{position:relative;overflow:hidden;flex:none;display:flex;flex-direction:column}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-transform:uppercase;margin:0;line-height:.95}
+p{margin:0}
+.eyebrow{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.16em}
+.confetti{background-color:var(--purple-700);background-image:
+  radial-gradient(circle,var(--gold-400) 0 5px,transparent 7px),
+  radial-gradient(circle,var(--green-400) 0 4px,transparent 5px),
+  radial-gradient(circle,rgba(210,178,246,.6) 0 4px,transparent 5px),
+  radial-gradient(ellipse 14px 5px,var(--gold-400) 0 98%,transparent 100%),
+  radial-gradient(ellipse 5px 14px,var(--green-400) 0 98%,transparent 100%);
+  background-size:330px 330px,270px 270px,210px 210px,390px 390px,300px 300px;
+  background-position:20px 40px,120px 100px,60px 150px,180px 20px,30px 170px}
+.beads{height:22px;flex:none;background:
+  radial-gradient(circle at 11px 50%,var(--purple-500) 0 9.5px,transparent 10.5px) 0 0/66px 100% repeat-x,
+  radial-gradient(circle at 33px 50%,var(--green-500) 0 9.5px,transparent 10.5px) 0 0/66px 100% repeat-x,
+  radial-gradient(circle at 55px 50%,var(--gold-400) 0 9.5px,transparent 10.5px) 0 0/66px 100% repeat-x,
+  linear-gradient(var(--ink),var(--ink)) 0 50%/100% 2px no-repeat}
+.badge{border-radius:16%;border:4px solid var(--gold-400);box-shadow:0 0 0 5px var(--purple-900);flex:none;object-fit:contain;background:#fff;padding:2%}
+.photo{position:relative;overflow:hidden;background:var(--ink)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-block;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;border:2px solid var(--ink);border-radius:4px;text-decoration:none}
+.btn.gold{background:var(--gold-400);color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.btn.purple{background:var(--purple-500);color:#fff}
+.btn.green{background:var(--green-600);color:#fff}
+.code{font-family:var(--accent);letter-spacing:.04em;border:3px dashed var(--ink);background:#fff;color:var(--purple-700);border-radius:10px;display:inline-block}
+.sticker{position:absolute;background:var(--gold-400);color:var(--ink);border:4px solid var(--ink);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:7px 7px 0 var(--ink);transform:rotate(-8deg)}
+.sticker b{font-family:var(--accent);font-weight:400;line-height:.9;color:var(--purple-700)}
+.sticker span{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+
+/* ---------- Email shell (640 wide) ---------- */
+.email{width:640px;background:var(--paper-100);padding:20px}
+.email .card{background:var(--paper);border:2px solid var(--ink);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.email .hdr{background:var(--purple-700);padding:18px 28px;display:flex;align-items:center;gap:14px}
+.email .hdr img{width:58px;height:58px;border-radius:10px;border:3px solid var(--gold-400);background:#fff;object-fit:contain;padding:3px}
+.email .hdr .eyebrow{font-size:11px;color:var(--gold-400);letter-spacing:.14em}
+.email .hdr .nm{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;color:#fff;line-height:1.1}
+.email .bar{display:flex;height:6px}.email .bar i{flex:1}
+.email .hero{height:250px}
+.email .body{padding:26px 36px 8px;font-size:16px;line-height:1.55}
+.email .body .eyebrow{font-size:12px;color:var(--green-600)}
+.email .body h1{font-size:40px;color:var(--purple-900);margin:6px 0 8px}
+.email .body .slab{font-family:var(--accent);font-size:18px;line-height:1.25;color:var(--purple-600);margin-bottom:14px}
+.email .body p{margin:0 0 12px}
+.email .box{margin:6px 36px 14px;border:2px dashed var(--ink);border-radius:10px;background:#fff;padding:16px 20px}
+.email .box h3{font-size:18px;color:var(--purple-700);margin-bottom:8px}
+.email .box ul{margin:0;padding-left:20px;font-size:15px;line-height:1.5}
+.email .cta{text-align:center;padding:6px 36px 22px}
+.email .cta .btn{font-size:16px;padding:13px 30px}
+.email .cta small{display:block;margin-top:8px;color:var(--gray);font-size:13px}
+.email .ftr{background:var(--ink);color:var(--paper);text-align:center;font-size:12px;padding:16px;line-height:1.5}
+.email .ftr b{color:var(--gold-400);font-family:var(--accent);font-weight:400;font-size:14px}
+.email table.lv{width:100%;border-collapse:collapse;font-size:14px}
+.email table.lv td{padding:6px 0;border-bottom:1px solid var(--line)}
+.email table.lv td:last-child{text-align:right;font-family:var(--display);font-weight:600;color:var(--purple-700)}
+.email .claimed{font-size:11px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;background:var(--gold-400);border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px;margin-left:6px;color:var(--ink)}
+
+/* ---------- Social 1080x1350 ---------- */
+.sq{width:1080px;height:1350px}
+.foot{flex:none;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:0 70px;height:110px}
+.foot span{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:30px}
+.foot b{color:var(--gold-400)}
+
+#holiday{color:#fff}
+#holiday .top{display:flex;align-items:center;gap:30px;padding:56px 70px 0}
+#holiday .top .badge{width:130px;height:130px}
+#holiday .top .eyebrow{font-size:28px;color:var(--gold-400);line-height:1.3}
+#holiday h1{font-size:140px;padding:40px 70px 0;text-shadow:6px 6px 0 var(--purple-900);line-height:.9}
+#holiday h1 em{font-style:normal;color:var(--gold-400)}
+#holiday .sub{font-size:38px;padding:22px 70px 0;line-height:1.25;font-weight:600}
+#holiday .codewrap{padding:34px 70px 0;display:flex;align-items:center;gap:28px}
+#holiday .code{font-size:72px;padding:14px 30px}
+#holiday .codewrap p{font-family:var(--display);font-size:30px;text-transform:uppercase;letter-spacing:.06em;line-height:1.25;color:var(--purple-200)}
+#holiday .ph{margin:auto 70px 50px;height:380px;border:5px solid var(--ink);border-radius:22px}
+#holiday .sticker{width:240px;height:240px;right:60px;top:280px}
+#holiday .sticker b{font-size:92px}#holiday .sticker span{font-size:26px}
+
+#gympost{background:var(--paper)}
+#gympost .ph{height:560px}
+#gympost .ph::after{content:"";position:absolute;inset:auto 0 0 0;height:200px;background:linear-gradient(transparent,rgba(42,8,80,.85))}
+#gympost .cob{position:absolute;left:70px;top:420px;z-index:2;display:flex;align-items:center;gap:22px;color:#fff}
+#gympost .cob .badge{width:120px;height:120px}
+#gympost .cob .x{font-family:var(--display);font-size:46px;font-weight:600}
+#gympost .cob .gym{height:120px;min-width:250px;border:4px dashed #fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--display);text-transform:uppercase;font-size:30px;font-weight:600;padding:0 24px;letter-spacing:.06em;background:rgba(255,255,255,.12)}
+#gympost .in{padding:44px 70px 0}
+#gympost .eyebrow{font-size:26px;color:var(--green-600)}
+#gympost h1{font-size:130px;color:var(--purple-900);margin-top:12px}
+#gympost .sub{font-size:34px;line-height:1.3;margin-top:18px;color:var(--ink-700)}
+#gympost .row{display:flex;align-items:center;gap:30px;margin-top:34px}
+#gympost .code{font-size:68px;padding:14px 30px}
+#gympost .row p{font-family:var(--display);font-size:28px;text-transform:uppercase;letter-spacing:.05em;line-height:1.25;color:var(--purple-700)}
+
+/* ---------- Print ---------- */
+.poster{width:1200px;height:1600px;background:var(--paper)}
+.poster .band{padding:56px 72px 40px;color:#fff;display:flex;align-items:center;gap:36px}
+.poster .band .badge{width:200px;height:200px}
+.poster .band .eyebrow{font-size:30px;color:var(--gold-400)}
+.poster .band h1{font-size:100px;line-height:.92;text-shadow:5px 5px 0 var(--purple-900)}
+.poster .ph{height:600px}.poster .ph img{object-position:50% 25%}
+.poster .mid{padding:44px 72px 0;display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.poster .mid div{border-top:3px solid var(--ink);padding-top:12px}
+.poster .mid b{display:block;font-family:var(--display);text-transform:uppercase;font-size:46px;color:var(--purple-700);line-height:1}
+.poster .mid span{font-size:28px;color:var(--ink-700)}
+.poster .bot{margin-top:auto;display:flex;align-items:stretch;gap:28px;padding:0 72px 64px}
+.poster .date{background:var(--gold-400);border:4px solid var(--ink);border-radius:10px;padding:22px 30px;display:flex;flex-direction:column;justify-content:center;box-shadow:8px 8px 0 var(--ink)}
+.poster .date small{font-family:var(--display);text-transform:uppercase;font-size:28px;letter-spacing:.1em}
+.poster .date b{font-family:var(--display);font-size:92px;line-height:.9;text-transform:uppercase}
+.poster .date span{font-family:var(--display);font-size:30px;text-transform:uppercase}
+.poster .cause{flex:1;font-size:26px;line-height:1.4;align-self:center;color:var(--ink-700)}
+.poster .cause b{font-family:var(--accent);font-weight:400;color:var(--purple-700);font-size:30px;display:block;margin-bottom:6px}
+.poster .qr{background:#fff;border:4px solid var(--ink);border-radius:10px;padding:22px;text-align:center}
+.poster .qr img{width:250px;height:250px;display:block}
+.poster .qr p{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:28px;margin-top:12px;letter-spacing:.05em}
+
+.flyer{width:1100px;height:1700px;background:var(--paper)}
+.flyer .band{padding:48px 70px 36px;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center}
+.flyer .band .badge{width:170px;height:170px;margin-bottom:22px}
+.flyer .band .eyebrow{font-size:30px;color:var(--gold-400)}
+.flyer .band h1{font-size:120px;margin-top:12px;text-shadow:5px 5px 0 var(--purple-900)}
+.flyer .band .slab{font-family:var(--accent);font-size:40px;color:var(--gold-400);margin-top:16px}
+.flyer .strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:12px}
+.flyer .strip .photo{height:250px;border-radius:14px}
+.flyer .list{padding:24px 70px 30px}
+.flyer .list div{display:flex;gap:24px;align-items:baseline;border-bottom:2px solid var(--line);padding:12px 0}
+.flyer .list b{font-family:var(--display);text-transform:uppercase;font-size:44px;color:var(--purple-700);min-width:220px}
+.flyer .list span{font-size:32px}
+.flyer .bot{margin-top:auto;display:flex;gap:34px;align-items:center;padding:0 70px 56px}
+.flyer .bot .qr{background:#fff;border:4px solid var(--ink);border-radius:10px;padding:20px}
+.flyer .bot .qr img{width:240px;height:240px;display:block}
+.flyer .bot h2{font-size:76px;color:var(--purple-900)}
+.flyer .bot p{font-size:28px;color:var(--ink-700);margin-top:10px;line-height:1.35}
+.flyer .bot .url{font-family:var(--display);font-weight:600;font-size:30px;color:var(--green-600);text-transform:uppercase;letter-spacing:.04em;margin-top:14px}
+
+/* ---------- Shirt ---------- */
+.shirt{width:1400px;height:1400px;background:var(--paper-100)}
+.shirt svg.tee{position:absolute;inset:0;width:100%;height:100%}
+.shirt .lab{position:absolute;left:60px;top:50px;font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:30px;font-weight:600;color:var(--ink-700)}
+.shirt .front{position:absolute;left:510px;top:330px;width:380px;text-align:center;color:#fff}
+.shirt .front img{width:350px;display:block;margin:0 auto}
+.shirt .front .yr{font-family:var(--display);font-weight:700;font-size:92px;letter-spacing:.12em;line-height:1;margin-top:14px}
+.shirt .front .ed{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.24em;text-transform:uppercase;margin-top:6px}
+.shirt .back{position:absolute;left:440px;top:270px;width:520px;text-align:center;color:#fff;transform:scale(1.17);transform-origin:50% 0}
+.shirt .back h3{font-family:var(--display);font-size:30px;letter-spacing:.14em;font-weight:600;line-height:1.1}
+.shirt .back .yr{font-family:var(--display);font-weight:700;font-size:54px;letter-spacing:.1em;line-height:1;margin-bottom:22px}
+.shirt .back .tier{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:14px 0 8px;display:flex;align-items:center;gap:10px}
+.shirt .back .tier::before,.shirt .back .tier::after{content:"";flex:1;height:1.5px;background:#fff;opacity:.9}
+.shirt .back .lg{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
+.shirt .back .lg img{display:block;object-fit:contain}
+.shirt .back .nm{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.shirt .back .fr{font-size:13px;line-height:1.4;opacity:.95}
+.shirt .back .slot{border:1.5px dashed #fff;border-radius:6px;font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;opacity:.85}
+
+/* ---------- Signature ---------- */
+.sig{width:900px;height:520px;background:var(--paper-100);padding:30px}
+.sig .win{background:#fff;border:1px solid #cfc8bb;border-radius:12px;box-shadow:0 12px 30px rgba(28,22,34,.12);height:100%;display:flex;flex-direction:column;overflow:hidden}
+.sig .chrome{height:40px;background:#F1EDF4;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #e2dce6}
+.sig .chrome i{width:12px;height:12px;border-radius:50%;background:#d4cdd9}
+.sig .chrome span{margin-left:12px;font-size:14px;color:#6E6875;font-family:Arial,sans-serif}
+.sig .meta{font-family:Arial,sans-serif;font-size:14px;color:#6E6875;padding:10px 24px;border-bottom:1px solid #eee}
+.sig .msg{font-family:Arial,sans-serif;font-size:15px;color:#333;padding:18px 24px 0;line-height:1.5}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. Sponsor nurture email #1 ============ -->
+<div class="art email" id="em-sponsor">
+ <div class="card">
+  <div class="hdr"><img src="src/badge.jpg" alt=""><div><div class="eyebrow">18th Annual · Sunday, Feb 7, 2027</div><div class="nm">Dash for the Beads</div></div></div>
+  <div class="bar"><i style="background:var(--purple-500)"></i><i style="background:var(--green-500)"></i><i style="background:var(--gold-400)"></i></div>
+  <div class="photo hero"><img src="../../../public/assets/photos/crowd-corral.webp" alt=""></div>
+  <div class="body">
+   <div class="eyebrow">For Oak Cliff businesses</div>
+   <h1>Put your name on the 2027 Dash</h1>
+   <div class="slab">1,000 runners. Thousands of parade-goers. One shirt.</div>
+   <p>Hi [First name],</p>
+   <p>The 18th Dash for the Beads takes over Davis Street on Sunday, February 7, right before the Go Oak Cliff Mardi Gras Parade. Every sponsor's name or logo goes on the Dash tee shirt that runners and volunteers wear all season long.</p>
+   <p>Net proceeds go to Oak Cliff schools and youth non-profits. The Dash has awarded more than $450,000 so far.</p>
+  </div>
+  <div class="box">
+   <h3>Open levels</h3>
+   <table class="lv">
+    <tr><td>Race Medal &amp; Awards</td><td>$7,500</td></tr>
+    <tr><td>Mimosa Bar &amp; Cup</td><td>$7,500</td></tr>
+    <tr><td>Bib · Bag · Beads</td><td>$5,000</td></tr>
+    <tr><td>Packet Pickup · King of the Hill</td><td>$2,500</td></tr>
+    <tr><td>Gold · Silver · Bronze</td><td>$1,500 · $1,000 · $750</td></tr>
+   </table>
+  </div>
+  <div class="cta"><a class="btn green">Claim your level</a><small>Logos due January 15 to make the shirt</small></div>
+  <div class="ftr"><b>Laissez les bons temps rouler!</b><br>info@dashforthebeads.org · dashforthebeads.org</div>
+ </div>
+</div>
+
+<!-- ============ 2. Holiday email ============ -->
+<div class="art email" id="em-holiday">
+ <div class="card">
+  <div class="hdr"><img src="src/badge.jpg" alt=""><div><div class="eyebrow">18th Annual · Sunday, Feb 7, 2027</div><div class="nm">Dash for the Beads</div></div></div>
+  <div class="bar"><i style="background:var(--purple-500)"></i><i style="background:var(--green-500)"></i><i style="background:var(--gold-400)"></i></div>
+  <div class="photo hero"><img src="../../../public/assets/photos/costume-crew.webp" alt="" style="object-position:50% 30%"></div>
+  <div class="body">
+   <div class="eyebrow">Holiday gift · ends January 1</div>
+   <h1>$10 off the Dash</h1>
+   <div class="slab">The gift that comes with beads.</div>
+   <p>Registration for the 2027 Dash for the Beads is open. Sign up yourself, your running crew, or the whole family before January 1 and take $10 off every entry with code <b>HOLIDASH10</b>.</p>
+   <p>Chip-timed 5K through Kessler Park at 11am. 1-mile Fun Run at 10:30am, so parents can do both. Then stay for the parade.</p>
+  </div>
+  <div class="cta" style="padding-top:4px"><div class="code" style="font-size:34px;padding:10px 26px;margin-bottom:18px">HOLIDASH10</div><br><a class="btn gold">Register</a><small>Valid on 5K and Fun Run entries through Jan 1, 2027</small></div>
+  <div class="ftr"><b>Laissez les bons temps rouler!</b><br>Net proceeds fund Oak Cliff schools and youth non-profits.</div>
+ </div>
+</div>
+
+<!-- ============ 3. Gym outreach email ============ -->
+<div class="art email" id="em-gym">
+ <div class="card">
+  <div class="hdr"><img src="src/badge.jpg" alt=""><div><div class="eyebrow">Community partner invite</div><div class="nm">Dash for the Beads</div></div></div>
+  <div class="bar"><i style="background:var(--purple-500)"></i><i style="background:var(--green-500)"></i><i style="background:var(--gold-400)"></i></div>
+  <div class="body" style="padding-top:28px">
+   <div class="eyebrow">For [Gym name]</div>
+   <h1 style="font-size:36px">Your members get $10 off. You get the credit.</h1>
+   <p>Hi [First name],</p>
+   <p>We're inviting a handful of Oak Cliff gyms and studios to be 2027 Community Partners of Dash for the Beads, our Mardi Gras 5K and Fun Run on Sunday, February 7.</p>
+   <p>We made a code just for your members: <b>[GYMCODE10]</b> takes $10 off any entry. Share it once on social and once with your members, and we'll handle the rest.</p>
+  </div>
+  <div class="box">
+   <h3>What you get</h3>
+   <ul>
+    <li>Your logo on our website as a Community Partner</li>
+    <li>A shout-out in our race marketing and social posts</li>
+    <li>Ready-to-post graphics with your code on them</li>
+    <li>A hand in a great neighborhood event that funds Oak Cliff kids</li>
+   </ul>
+  </div>
+  <div class="cta"><a class="btn purple">Reply "I'm in"</a><small>Just reply to this email and we'll send your graphics</small></div>
+  <div class="ftr"><b>Laissez les bons temps rouler!</b><br>info@dashforthebeads.org · dashforthebeads.org</div>
+ </div>
+</div>
+
+<!-- ============ 4. Holiday social ============ -->
+<div class="art sq confetti" id="holiday">
+ <div class="top"><img class="badge" src="src/badge.jpg" alt=""><div class="eyebrow">Dash for the Beads<br>Sunday, Feb 7, 2027</div></div>
+ <h1>Gift the<br><em>Dash</em></h1>
+ <p class="sub">$10 off every 5K and Fun Run entry<br>through January 1.</p>
+ <div class="codewrap"><div class="code">HOLIDASH10</div><p>Use code at<br>registration</p></div>
+ <div class="photo ph"><img src="../../../public/assets/photos/finishers-medal.webp" alt=""></div>
+ <div class="sticker"><b>$10</b><span>off</span></div>
+ <div class="foot"><span>Davis &amp; Clinton · Oak Cliff</span><span><b>Link in bio</b></span></div>
+</div>
+
+<!-- ============ 5. Gym member share graphic ============ -->
+<div class="art sq" id="gympost">
+ <div class="photo ph"><img src="../../../public/assets/photos/runners-start-line.webp" alt=""></div>
+ <div class="cob"><img class="badge" src="src/badge.jpg" alt=""><span class="x">×</span><div class="gym">Oak Cliff Pilates</div></div>
+ <div class="beads"></div>
+ <div class="in">
+  <div class="eyebrow">Members only · Sunday, Feb 7, 2027</div>
+  <h1>Run the Dash</h1>
+  <p class="sub">We're a 2027 Community Partner of Dash for the Beads. Grab $10 off the 5K or 1-mile Fun Run with our code.</p>
+  <div class="row"><div class="code">OCPILATES10</div><p>dashforthebeads.org<br>Register now</p></div>
+ </div>
+ <div class="foot" style="margin-top:auto"><span>Mardi Gras 5K · Fun Run · Festival</span><span><b>Oak Cliff</b></span></div>
+</div>
+
+<!-- ============ 6. Poster 18x24 ============ -->
+<div class="art poster" id="poster">
+ <div class="band confetti"><img class="badge" src="src/badge.jpg" alt=""><div><div class="eyebrow">18th Annual Mardi Gras 5K</div><h1>Grab your beads.<br>Run the Dash.</h1></div></div>
+ <div class="beads"></div>
+ <div class="photo ph"><img src="../../../public/assets/photos/bead-throw.webp" alt=""></div>
+ <div class="beads"></div>
+ <div class="mid">
+  <div><b>5K · 11am</b><span>Chip-timed, through Kessler Park</span></div>
+  <div><b>Fun Run · 10:30am</b><span>1 mile for kids and families</span></div>
+  <div><b>Festival</b><span>DJ, food trucks, mimosas, craft beer</span></div>
+  <div><b>Parade · 1pm</b><span>Go Oak Cliff Mardi Gras Parade</span></div>
+ </div>
+ <div class="bot" style="margin-top:44px">
+  <div class="date"><small>Sunday</small><b>Feb 7</b><span>Davis &amp; Clinton</span></div>
+  <div class="cause"><b>Every step counts.</b>Net proceeds fund Oak Cliff schools and youth non-profits.</div>
+  <div class="qr"><img src="src/qr-register.svg" alt=""><p>Scan to register</p></div>
+ </div>
+</div>
+
+<!-- ============ 7. Flyer half letter ============ -->
+<div class="art flyer" id="flyer">
+ <div class="band confetti"><img class="badge" src="src/badge.jpg" alt=""><div class="eyebrow">Sunday, February 7, 2027 · Oak Cliff</div><h1>Dash for the Beads</h1><div class="slab">Mardi Gras 5K &amp; Fun Run</div></div>
+ <div class="beads"></div>
+ <div class="strip">
+  <div class="photo"><img src="../../../public/assets/photos/feather-mask-runner.webp" alt=""></div>
+  <div class="photo"><img src="../../../public/assets/photos/finish-laughing.webp" alt=""></div>
+  <div class="photo"><img src="../../../public/assets/photos/gold-shirts-legacy.webp" alt=""></div>
+ </div>
+ <div class="list">
+  <div><b>Where</b><span>W Davis St &amp; N Clinton Ave</span></div>
+  <div><b>Fun Run</b><span>10:30am · 1 mile for families</span></div>
+  <div><b>5K</b><span>11am · chip-timed through Kessler Park</span></div>
+  <div><b>Then</b><span>Festival and the 1pm Mardi Gras Parade</span></div>
+ </div>
+ <div class="bot">
+  <div class="qr"><img src="src/qr-register.svg" alt=""></div>
+  <div><h2>Scan to register</h2><p>Costumes encouraged. Net proceeds fund Oak Cliff schools and youth non-profits.</p><div class="url">dashforthebeads.org</div></div>
+ </div>
+</div>
+
+<!-- ============ 8. Shirt front ============ -->
+<div class="art shirt" id="shirt-front">
+ <svg class="tee" viewBox="0 0 1400 1400" aria-hidden="true">
+  <path d="M520 150 Q700 250 880 150 L1100 240 L1260 520 L1100 600 L1040 520 L1040 1260 Q700 1290 360 1260 L360 520 L300 600 L140 520 L300 240 Z" fill="#55119C" stroke="#2A0850" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M520 150 Q700 250 880 150 Q860 180 845 196 Q700 290 555 196 Q540 180 520 150 Z" fill="#3E0C73"/>
+  <path d="M360 520 L360 600 M1040 520 L1040 600" stroke="#3E0C73" stroke-width="4"/>
+ </svg>
+ <div class="lab">Front · 1-color white on purple</div>
+ <div class="front"><img src="src/badge-1c.png" alt=""><div class="yr">2027</div><div class="ed">18th Annual</div></div>
+</div>
+
+<!-- ============ 9. Shirt back ============ -->
+<div class="art shirt" id="shirt-back">
+ <svg class="tee" viewBox="0 0 1400 1400" aria-hidden="true">
+  <path d="M520 150 Q700 210 880 150 L1100 240 L1260 520 L1100 600 L1040 520 L1040 1260 Q700 1290 360 1260 L360 520 L300 600 L140 520 L300 240 Z" fill="#55119C" stroke="#2A0850" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M520 150 Q700 210 880 150 Q860 168 845 176 Q700 220 555 176 Q540 168 520 150 Z" fill="#3E0C73"/>
+ </svg>
+ <div class="lab">Back · sponsors by level</div>
+ <div class="back">
+  <h3>Thank you to our sponsors</h3>
+  <div class="yr">2027</div>
+  <div class="tier">Presenting</div>
+  <div class="lg"><img src="src/1c-good-space.png" alt="" style="height:44px"></div>
+  <div class="tier">Community Hero</div>
+  <div class="lg"><img src="src/1c-methodist-dallas.png" alt="" style="height:72px"><img src="src/1c-methodist-health-system.png" alt="" style="height:46px"></div>
+  <div class="tier">Medal · Mimosa · Bib · Bag · Beads</div>
+  <div class="lg"><img src="src/1c-dallas-youth-sports.png" alt="" style="height:48px"><img src="src/1c-republic-title.png" alt="" style="height:52px"><div class="slot">Your logo</div></div>
+  <div class="tier">Packet Pickup · King of the Hill · Race Start</div>
+  <div class="lg"><img src="src/1c-oak-cliff-brewing.png" alt="" style="height:48px"><img src="src/1c-jan-pruitt-family.png" alt="" style="height:34px"><div class="slot">Your logo</div></div>
+  <div class="tier">Gold · Silver · Bronze</div>
+  <div class="lg"><img src="src/1c-the-kessler.png" alt="" style="height:34px"><img src="src/1c-schinkel-properties.png" alt="" style="height:26px"><img src="src/1c-blue-star-dumpsters.png" alt="" style="height:34px"><img src="src/1c-gasper-law.png" alt="" style="height:30px"></div>
+ </div>
+</div>
+
+<!-- ============ 10. Email signature ============ -->
+<div class="art sig" id="signature">
+ <div class="win">
+  <div class="chrome"><i></i><i></i><i></i><span>New message</span></div>
+  <div class="meta">To: neighbor@example.com &nbsp;&nbsp; Subject: Quick question about the Dash</div>
+  <div class="msg">Thanks so much, talk soon!</div>
+  <div style="padding:18px 24px">
+   <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;color:#1C1622">
+    <tr>
+     <td style="padding-right:16px;vertical-align:top"><img src="src/badge.jpg" width="84" height="84" alt="Dash for the Beads" style="display:block;border-radius:8px"></td>
+     <td style="border-left:3px solid #8224E3;padding-left:16px;vertical-align:top">
+      <div style="font-size:17px;font-weight:bold;color:#2A0850">Claudia Huerta</div>
+      <div style="font-size:13px;color:#453D4D;margin-top:2px">Sponsorships · Dash for the Beads</div>
+      <div style="font-size:13px;color:#453D4D;margin-top:6px">18th Annual Mardi Gras 5K · Sunday, Feb 7, 2027 · Oak Cliff</div>
+      <div style="font-size:13px;margin-top:4px"><a style="color:#1B7A12;font-weight:bold;text-decoration:none">dashforthebeads.org</a> &nbsp;·&nbsp; <span style="color:#453D4D">info@dashforthebeads.org</span></div>
+      <div style="margin-top:12px"><span style="display:inline-block;background:#F2E21B;border:2px solid #1C1622;border-radius:4px;padding:6px 12px;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#1C1622">Become a 2027 sponsor →</span> <span style="display:inline-block;margin-left:6px;background:#8224E3;border:2px solid #1C1622;border-radius:4px;padding:6px 12px;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#fff">Register</span></div>
+     </td>
+    </tr>
+   </table>
+  </div>
+ </div>
+</div>
+
+<script>
+const a=new URLSearchParams(location.search).get('a');
+if(a){document.body.classList.add('single');document.getElementById(a).classList.add('on');}
+</script>
+</body>
+</html>
