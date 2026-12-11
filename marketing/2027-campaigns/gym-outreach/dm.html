@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gym partner DM</title>
+<!--
+  Gym partner DM artwork. Two artboards, shown one at a time:
+    dm.html?a=dm-card   1080x1350 image to attach to the Instagram / Facebook DM (same card for every gym)
+    dm.html?a=dm-phone  1200x1400 mockup of the DM thread, for the deck
+  Render: zsh marketing/2027-campaigns/gym-outreach/render.sh
+-->
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+:root{--p5:#8224E3;--p6:#6C17C4;--p7:#55119C;--p9:#2A0850;--g5:#2E9E1F;--g6:#1B7A12;--gold:#F2E21B;--ink:#1C1622;--ink7:#453D4D;--gray:#6E6875;--paper:#FBF8F1;--paper1:#F3EEE3;--line:#E2DCD0}
+*{box-sizing:border-box;margin:0}
+body{background:#888}
+.art{display:none;position:relative;overflow:hidden}
+.art.on{display:block}
+.disp{font-family:'Oswald','Arial Narrow',sans-serif;text-transform:uppercase}
+.slab{font-family:'Alfa Slab One',Georgia,serif}
+.confetti{background-color:var(--p7);background-image:radial-gradient(circle,var(--gold) 0 6px,transparent 8px),radial-gradient(circle,#45AE36 0 5px,transparent 6px),radial-gradient(circle,rgba(210,178,246,.55) 0 5px,transparent 6px);background-size:330px 330px,270px 270px,210px 210px;background-position:20px 40px,120px 100px,60px 150px}
+.beads{height:26px;background:radial-gradient(circle at 13px 50%,var(--p5) 0 11px,transparent 12px) 0 0/78px 100% repeat-x,radial-gradient(circle at 39px 50%,var(--g5) 0 11px,transparent 12px) 0 0/78px 100% repeat-x,radial-gradient(circle at 65px 50%,var(--gold) 0 11px,transparent 12px) 0 0/78px 100% repeat-x,linear-gradient(var(--ink),var(--ink)) 0 50%/100% 2px no-repeat}
+
+/* ---------- DM card ---------- */
+#dm-card{width:1080px;height:1350px;color:#fff}
+#dm-card .photo{position:absolute;left:0;right:0;top:0;height:520px;object-fit:cover;object-position:50% 30%;width:100%}
+#dm-card .beads{position:absolute;left:0;right:0;top:507px}
+#dm-card .badge{position:absolute;left:72px;top:420px;width:190px;height:190px;border-radius:30px;border:6px solid var(--gold);background:#fff;object-fit:contain;padding:6px;box-shadow:0 0 0 8px var(--p9)}
+#dm-card .body{position:absolute;left:72px;right:72px;top:648px}
+#dm-card .eb{font-size:30px;letter-spacing:.18em;font-weight:600;color:var(--gold)}
+#dm-card h1{font-size:94px;line-height:.95;font-weight:700;margin-top:14px}
+#dm-card .offer{margin-top:34px;display:flex;align-items:center;gap:28px}
+#dm-card .offer .big{font-size:120px;line-height:.9;color:var(--gold)}
+#dm-card .offer p{font-family:'Source Sans 3',sans-serif;font-size:36px;line-height:1.25}
+#dm-card .gets{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap}
+#dm-card .gets span{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.06em;font-size:25px;background:#fff;color:var(--p9);border:3px solid var(--ink);border-radius:999px;padding:8px 22px}
+#dm-card .foot{position:absolute;left:0;right:0;bottom:0;height:104px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 72px;font-size:30px;letter-spacing:.12em;font-weight:600;color:var(--gold)}
+#dm-card .foot b{color:#fff;font-weight:600}
+
+/* ---------- phone mockup ---------- */
+#dm-phone{width:1200px;height:1400px;background:var(--paper1)}
+#dm-phone .lab{position:absolute;left:56px;top:46px;font-size:28px;letter-spacing:.14em;font-weight:600;color:var(--ink7)}
+.phone{position:absolute;left:310px;top:110px;width:580px;height:1240px;border-radius:72px;background:var(--ink);padding:18px;box-shadow:0 30px 60px rgba(28,22,34,.25)}
+.screen{width:100%;height:100%;border-radius:56px;background:#fff;overflow:hidden;position:relative;font-family:'Source Sans 3',-apple-system,sans-serif}
+.notch{position:absolute;left:50%;top:14px;width:150px;height:38px;border-radius:20px;background:var(--ink);transform:translateX(-50%)}
+.bar{position:absolute;left:0;right:0;top:62px;height:84px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:14px;padding:0 24px}
+.bar .av{display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:600;font-size:16px;color:#fff;background:#B9A28A;}
+.bar .av,.bar img{width:50px;height:50px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid var(--gold)}
+.bar b{font-size:21px;display:block}
+.bar small{font-size:16px;color:#8e8e8e}
+.thread{position:absolute;left:0;right:0;top:160px;bottom:84px;padding:10px 20px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:78%;font-size:19px;line-height:1.35;padding:12px 16px;border-radius:22px}
+.me{align-self:flex-end;background:#7B3FE4;color:#fff;border-bottom-right-radius:6px}
+.them{align-self:flex-start;background:#efefef;color:#111;border-bottom-left-radius:6px}
+.att{align-self:flex-end;width:270px;border-radius:18px;overflow:hidden;border:1px solid #ddd}
+.att img{display:block;width:100%}
+.seen{align-self:flex-end;font-size:14px;color:#8e8e8e}
+.time{align-self:center;font-size:14px;color:#8e8e8e;margin:6px 0}
+.compose{position:absolute;left:20px;right:20px;bottom:22px;height:52px;border-radius:26px;border:1px solid #ddd;display:flex;align-items:center;padding:0 20px;font-size:18px;color:#8e8e8e}
+</style>
+</head>
+<body>
+
+<!-- ============ DM card (attach to the DM) ============ -->
+<div class="art confetti" id="dm-card">
+ <img class="photo" src="../../../public/assets/photos/runners-start-line.webp" alt="">
+ <div class="beads"></div>
+ <img class="badge" src="../mockups/src/badge.jpg" alt="Dash for the Beads">
+ <div class="body">
+  <div class="eb disp">Community partner invite · 2027</div>
+  <h1 class="disp">Bring your members<br>to the Dash</h1>
+  <div class="offer"><div class="big slab">$10</div><p><b>off for your members</b><br>with a code made just for your gym</p></div>
+  <div class="gets"><span>Your logo on our site</span><span>Shout-outs on social</span><span>Oak Cliff kids win</span></div>
+ </div>
+ <div class="foot disp"><span>Sun, Feb 7, 2027 · <b>Oak Cliff</b></span><span>5K &amp; Fun Run</span></div>
+</div>
+
+<!-- ============ Phone mockup of the DM thread ============ -->
+<div class="art" id="dm-phone">
+ <div class="lab disp">Instagram / Facebook DM · example thread</div>
+ <div class="phone"><div class="screen">
+  <div class="notch"></div>
+  <div class="bar"><div class="av" style="background:#B9A28A;color:#fff">OCP</div><div><b>oakcliffpilates</b><small>Oak Cliff Pilates</small></div></div>
+  <div class="thread">
+   <div class="time">Tue 10:02 AM</div>
+   <div class="att"><img src="png/dm-card.png" alt=""></div>
+   <div class="msg me">Hi Oak Cliff Pilates! 👋 We're Dash for the Beads, the Mardi Gras 5K in Oak Cliff on Sun, Feb 7. We'd love to make you a 2027 Community Partner.</div>
+   <div class="msg me">We made a code just for your members: <b>OCPILATES10</b> for $10 off any entry. Post it once and share it once, and we'll feature you on our website and in our race marketing. Want in? 💜💚💛</div>
+   <div class="seen">Sent</div>
+  </div>
+  <div class="compose">Message...</div>
+ </div></div>
+</div>
+
+<script>
+const a=new URLSearchParams(location.search).get('a')||'dm-card';
+document.getElementById(a).classList.add('on');
+</script>
+</body>
+</html>
