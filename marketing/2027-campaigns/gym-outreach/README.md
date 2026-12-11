@@ -15,7 +15,7 @@ Invite Oak Cliff gyms and studios to be 2027 Community Partners. Each one gets i
 | File | Use |
 |---|---|
 | `gym-list.md`, `gym-list.csv` | Who to send to: 20 Oak Cliff gyms and studios with Instagram, published email, phone and a suggested code for each. |
-| `gym-invite-email.txt` | Simple text version signed by Krystal Huerta, Sponsorship Director. Copy into Gmail. |
+| `gym-invite-krystal.html` | Personal send from Krystal Huerta, Sponsorship Director: a lightly designed email with her branded signature (sponsor and Friend of the Dash buttons). Open in Chrome, copy the first box into Gmail. The second box is her signature on its own, for Gmail settings. Preview: `png/gym-invite-krystal.png`. |
 | `gym-invite-email.html` | Designed email. Paste into your email tool's custom HTML editor, or use the plain-text version below for a personal send from Gmail. |
 | `png/dm-card.png` | 1080×1350 image to attach to the DM. The same card works for every gym. |
 | `png/dm-phone.png` | Mockup of the DM thread (for the deck). |
