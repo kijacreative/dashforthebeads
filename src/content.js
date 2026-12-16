@@ -14,7 +14,7 @@ export const RACE_FAQ = [
   { q: 'Are costumes allowed?', a: 'Allowed? Encouraged. Beads, masks, tutus, and jester hats are standard race wear. Just make sure you can run in it and your bib stays visible on the front.', confirm: 'CONFIRM: costume contest in 2027 and prizes' },
   { q: 'Can I get a refund or transfer my entry?', a: '', pending: true, confirm: 'CONFIRM: refund, transfer, and deferral policy (matches RunSignup settings)' },
   { q: 'When and where is packet pickup?', a: 'Early packet pickup is the Saturday before the race, 11am to 3pm, at Oak Cliff Brewing Co, 1300 S Polk St, Dallas, TX 75224. You can also pick up on race day at the Dash registration area starting at 9:30am.', confirm: 'CONFIRM: 2027 early pickup date, time, and location' },
-  { q: 'Are there awards?', a: 'Yes. Medals go to the top three male and female 5K finishers in each of nine age groups, announced at 12:45pm. The fastest climber up Edgefield Ave takes the King of the Hill award.' },
+  { q: 'Are there awards?', a: 'Yes. Medals go to the 1st, 2nd, and 3rd place male and female 5K finishers in nine age groups: 10 and under, 11 to 13, 14 to 17, 18 to 24, 25 to 29, 30 to 39, 40 to 49, 50 to 59, and 60+. New for 2027, the Dash Royal Court: 5K First Overall, Fun Run First Overall, King and Queen of the Hill (fastest up the Edgefield Ave hill, 18 and over), and Prince and Princess of the Hill (17 and under). Royal Court members get a crown, a sash, and a ride in the Dash vehicle during the Mardi Gras Parade.' },
   { q: 'Where does the money go?', a: 'Dash for the Beads is a 501(c)(3) non-profit. Net proceeds fund grants for Oak Cliff schools and youth non-profits in physical fitness, healthy eating, and the arts. Since 2010 the Dash has awarded more than $450,000 to Oak Cliff schools and youth organizations.' }
 ];
 
@@ -28,7 +28,7 @@ export const GRANTS_FAQ = [
 ];
 
 export const SPONSOR_FAQ = [
-  { q: 'How much does it cost to sponsor Dash for the Beads?', a: 'Business sponsorships start at $750 (Bronze) and go up to $20,000 for the Presenting Sponsor. Open levels include Race Medal & Awards and Mimosa Bar & Cup at $7,500, Bib, Bag, and Beads at $5,000, and Packet Pickup and King of the Hill at $2,500. Families and individuals can become a Friend of the Dash for $250 a year.' },
+  { q: 'How much does it cost to sponsor Dash for the Beads?', a: 'Business sponsorships start at $750 (Bronze) and go up to $20,000 for the Presenting Sponsor. Open levels include Race Medal & Awards and Mimosa Bar & Cup at $7,500, Bag and Beads at $5,000, and Gold, Silver, and Bronze. Families and individuals can become a Friend of the Dash for $250 a year.' },
   { q: 'How do I pay for a sponsorship?', a: `By ${D.payment.methods}. After you claim a level or request the deck, we email payment details.` },
   { q: 'How many people does a sponsorship reach?', a: `About 1,000 runners and their families, thousands of spectators at the Go Oak Cliff Mardi Gras Parade, which follows the race on Davis Street, and a mailing list of ${D.emailSubscribers} subscribers.` },
   { q: 'When are sponsor logos due?', a: 'Logos and names are due by December 31 for printed material and by January 15 for T-shirt printing. Send vector logos (SVG, EPS, or PDF) to info@dashforthebeads.org.', confirm: 'CONFIRM: 2027 production deadlines' },

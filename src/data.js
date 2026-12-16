@@ -44,7 +44,16 @@ const D = {
     { time: '12:45pm', title: 'Awards announced', detail: 'Top three male and female in each age group.' },
     { time: '1:00pm', title: 'Oak Cliff Mardi Gras Parade', detail: 'DJ ends.' }
   ],
-  ageGroups: ['12 and under', '13 to 19', '20 to 29', '30 to 39', '40 to 49', '50 to 59', '60 to 69', '70 to 79', '80+'],
+  ageGroups: ['10 and under', '11 to 13', '14 to 17', '18 to 24', '25 to 29', '30 to 39', '40 to 49', '50 to 59', '60+'],
+  // New for 2027. Every Royal Court member gets a crown, sash, and a ride in the Dash vehicle in the parade.
+  royalCourt: [
+    { icon: 'trophy-cup', t: '5K First Overall', d: 'Fastest overall finisher in the 5K.' },
+    { icon: 'trophy-cup', t: 'Fun Run First Overall', d: 'Fastest overall finisher in the 1-mile Fun Run.' },
+    { icon: 'crown', t: 'King of the Hill', d: 'Fastest up the hill, 18 and over.' },
+    { icon: 'tiara', t: 'Queen of the Hill', d: 'Fastest up the hill, 18 and over.' },
+    { icon: 'crown', t: 'Prince of the Hill', d: 'Fastest up the hill, 17 and under.' },
+    { icon: 'tiara', t: 'Princess of the Hill', d: 'Fastest up the hill, 17 and under.' }
+  ],
   photos: {
     start: { src: '/assets/photos/runners-start-line.webp', w: 690, h: 315, alt: 'Runners in purple Dash for the Beads shirts, tutus, and beads laughing as they cross the start line' },
     crew: { src: '/assets/photos/costume-crew.webp', w: 1424, h: 1282, alt: 'Five runners in jester hats, tutus, and feather boas' },
@@ -68,31 +77,38 @@ const D = {
   // 2027 sponsorship sheet. Every paid level also gets the sponsor benefits below; purple levels ($7,500 and up) get prominent tee shirt placement.
   tiers: [
     { slug: 'presenting', name: 'Presenting Sponsor', price: '$20,000', status: 'claimed', claimedBy: 'Good Space', benefits: ['Event naming rights', 'Your logo on all Dash promotions and signage', 'Prominent signage facing the parade', 'Private party area for the parade', 'Private party area in the tent/venue', ...sponsorPerks(true)] },
-    { slug: 'community-hero', name: 'Community Hero', price: '$10,000', status: 'claimed', claimedBy: 'Methodist Dallas & Methodist Health', benefits: ['Premier vendor spot in festival', 'Prominent signage facing the race', 'Preferred bleacher seating for four', '15 race entries (5K or 1 mile)', ...sponsorPerks(true)] },
+    { slug: 'community-hero', name: 'Community Hero', price: '$10,000', status: 'claimed', claimedBy: 'Methodist Health System and The Eugene McDermott Foundation', benefits: ['Premier vendor spot in festival', 'Prominent signage facing the race', 'Preferred bleacher seating for four', '15 race entries (5K or 1 mile)', ...sponsorPerks(true)] },
     { slug: 'race-medal-awards', name: 'Race Medal & Awards Sponsor', price: '$7,500', featured: true, benefits: ['Your logo on all distributed race medals', 'Your logo on all qualifying awards', 'Vendor spot in festival', 'Preferred bleacher seating for four', '10 race entries (5K or 1 mile)', ...sponsorPerks(true)] },
     { slug: 'mimosa-bar-cup', name: 'Mimosa Bar & Cup Sponsor', price: '$7,500', benefits: ['Your logo on the banner at the Mimosa Bar', 'Your logo on all distributed Dash cups', 'Vendor spot in festival', 'Preferred bleacher seating for four', '10 race entries (5K or 1 mile)', ...sponsorPerks(true)] },
-    { slug: 'race-bibs', name: 'Bib Sponsor', price: '$5,000', benefits: ['Your logo on all Dash race bibs for the 5K and 1 mile', 'Vendor spot in festival', 'Bleacher seating for two', '8 race entries (5K or 1 mile)', ...sponsorPerks()] },
+    { slug: 'race-bibs', name: 'Bib Sponsor', price: '$5,000', status: 'claimed', claimedBy: 'Prism Health', benefits: ['Your logo on all Dash race bibs for the 5K and 1 mile', 'Vendor spot in festival', 'Bleacher seating for two', '8 race entries (5K or 1 mile)', ...sponsorPerks()] },
     { slug: 'bag', name: 'Bag Sponsor', price: '$5,000', benefits: ['Your logo on all bags distributed to runners', 'Vendor spot in festival', 'Bleacher seating for two', '8 race entries (5K or 1 mile)', ...sponsorPerks()] },
     { slug: 'beads', name: 'Beads Sponsor', price: '$5,000', benefits: ['Your logo on all Mardi Gras beads distributed', 'Vendor spot in festival', 'Bleacher seating for two', '8 race entries (5K or 1 mile)', ...sponsorPerks()] },
-    { slug: 'packet-pickup', name: 'Packet Pickup Sponsor', price: '$2,500', benefits: ['We send our runners to your business to pick up their Dash packets', 'Vendor spot in festival', 'Bleacher seating for two', '4 race entries (5K or 1 mile)', ...sponsorPerks()] },
-    { slug: 'king-of-the-hill', name: 'King of the Hill Sponsor', price: '$2,500', benefits: ['Your logo on special signage at the King of the Hill location and award', 'Vendor spot in festival', 'Bleacher seating for two', '4 race entries (5K or 1 mile)', ...sponsorPerks()] },
-    { slug: 'race-start', name: 'Race Start Sponsor', price: '$2,500', status: 'claimed', claimedBy: 'Jan Pruitt Family', benefits: ['Your logo on signage at the start and end of the race', 'Vendor spot in festival', 'Bleacher seating for two', '4 race entries (5K or 1 mile)', ...sponsorPerks()] },
+    { slug: 'packet-pickup', name: 'Packet Pickup Sponsor', price: '$2,500', status: 'claimed', claimedBy: 'Oak Cliff Brewing Co.', benefits: ['We send our runners to your business to pick up their Dash packets', 'Vendor spot in festival', 'Bleacher seating for two', '4 race entries (5K or 1 mile)', ...sponsorPerks()] },
+    { slug: 'king-of-the-hill', name: 'King of the Hill Sponsor', price: '$2,500', status: 'claimed', claimedBy: 'Planet Fitness', benefits: ['Your logo on special signage at the King of the Hill location and award', 'Vendor spot in festival', 'Bleacher seating for two', '4 race entries (5K or 1 mile)', ...sponsorPerks()] },
+    { slug: 'race-start', name: 'Race Start Sponsor', price: '$2,500', status: 'claimed', claimedBy: 'Jan Pruitt Family and Oak Cliff Pilates', benefits: ['Your logo on signage at the start and end of the race', 'Vendor spot in festival', 'Bleacher seating for two', '4 race entries (5K or 1 mile)', ...sponsorPerks()] },
     { slug: 'gold', name: 'Gold Sponsor', price: '$1,500', benefits: ['Bleacher seating for two', '4 race entries (5K or 1 mile)', ...sponsorPerks()] },
     { slug: 'silver', name: 'Silver Sponsor', price: '$1,000', benefits: ['Bleacher seating for two', '2 race entries (5K or 1 mile)', ...sponsorPerks()] },
     { slug: 'bronze', name: 'Bronze Sponsor', price: '$750', benefits: ['4 race entries (5K or 1 mile)', ...sponsorPerks()] },
     { slug: 'friends-of-the-dash', name: 'Friends of the Dash', price: '$250', benefits: ['2 race entries (5K or 1 mile)', 'Website recognition'] }
   ],
+  // 2027 sponsor wall, in level order. `open` names the sponsor level a visitor can still claim: the wall shows a
+  // "your logo here" tile linking to that level's page. Sponsors without a `logo` show as name tiles until we get one.
+  // Levels that share a `group` sit together in one grid on the sponsors page, each tile captioned with its level.
   wall: [
-    { name: 'Presenting Sponsor', size: 'presenting', sponsors: [{ name: 'Good Space', logo: '/assets/sponsors/good-space.webp' }] },
-    { name: 'Community Hero', size: 'hero', sponsors: [{ name: 'Methodist Health System', logo: '/assets/sponsors/methodist-health-system.webp' }] },
-    { name: 'Cup Sponsor', size: 'gold', sponsors: [{ name: 'Dallas Youth Sports', logo: '/assets/sponsors/dallas-youth-sports.webp' }] },
-    { name: 'Race Bib Sponsor', size: 'gold', sponsors: [{ name: 'Republic Title, Turtle Creek', logo: '/assets/sponsors/republic-title.webp' }] },
-    { name: 'Packet Pickup Sponsor', size: 'gold', sponsors: [{ name: 'Oak Cliff Brewing Co.', logo: '/assets/sponsors/oak-cliff-brewing.webp' }] },
-    { name: 'Race Start Sponsor', size: 'gold', sponsors: [{ name: 'Jan Pruitt Family', logo: '/assets/sponsors/jan-pruitt-family.webp' }] },
-    { name: 'Gold Level', size: 'gold', sponsors: [{ name: 'The Kessler', logo: '/assets/sponsors/the-kessler.webp' }] },
-    { name: 'Silver Level', size: 'silver', sponsors: [{ name: 'Schinkel Properties', logo: '/assets/sponsors/schinkel-properties.webp' }, { name: 'Blue Star Dumpsters', logo: '/assets/sponsors/blue-star-dumpsters.webp' }] },
-    { name: 'Bronze Level', size: 'silver', sponsors: [{ name: 'TLM' }, { name: 'Rafael Anchía' }, { name: 'Gasper Law', logo: '/assets/sponsors/gasper-law.webp' }, { name: 'Bronze sponsor (s4)', placeholder: true }] },
-    { name: 'Friend of the Dash', size: 'silver', sponsors: [{ name: 'QualiGraphics', logo: '/assets/sponsors/qualigraphics.webp' }] }
+    { name: 'Title Sponsor', size: 'presenting', sponsors: [{ name: 'Good Space', logo: '/assets/sponsors/good-space.webp' }] },
+    { name: 'Community Hero', size: 'hero', sponsors: [{ name: 'Methodist Health System', logo: '/assets/sponsors/methodist-health-system.webp' }, { name: 'The Eugene McDermott Foundation' }] },
+    { name: 'Race Medal & Awards Sponsor', size: 'gold', group: 'Race sponsors', open: 'race-medal-awards', sponsors: [] },
+    { name: 'Cup Sponsor', size: 'gold', group: 'Race sponsors', open: 'mimosa-bar-cup', sponsors: [] },
+    { name: 'Race Bib Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Prism Health' }] },
+    { name: 'Bag Sponsor', size: 'gold', group: 'Race sponsors', open: 'bag', sponsors: [] },
+    { name: 'Beads Sponsor', size: 'gold', group: 'Race sponsors', open: 'beads', sponsors: [] },
+    { name: 'King of the Hill Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Planet Fitness' }] },
+    { name: 'Packet Pickup Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Oak Cliff Brewing Co.', logo: '/assets/sponsors/oak-cliff-brewing.webp' }] },
+    { name: 'Race Start Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Jan Pruitt Family', logo: '/assets/sponsors/jan-pruitt-family.webp' }, { name: 'Oak Cliff Pilates' }] },
+    { name: 'Gold Level', size: 'gold', open: 'gold', sponsors: [{ name: 'Dallas Youth Sports', logo: '/assets/sponsors/dallas-youth-sports.webp' }, { name: 'KIJA Creative' }] },
+    { name: 'Silver Level', size: 'silver', open: 'silver', sponsors: [{ name: 'Republic Title', logo: '/assets/sponsors/republic-title.webp' }, { name: 'Blue Star Dumpsters', logo: '/assets/sponsors/blue-star-dumpsters.webp' }, { name: 'Schinkel Properties', logo: '/assets/sponsors/schinkel-properties.webp' }] },
+    { name: 'Bronze Level', size: 'silver', open: 'bronze', sponsors: [{ name: 'Gasper Law', logo: '/assets/sponsors/gasper-law.webp' }, { name: 'Tide Laundromats' }] },
+    { name: 'Friend of the Dash', size: 'silver', sponsors: [{ name: 'The Kessler Theater', logo: '/assets/sponsors/the-kessler.webp' }, { name: 'QualiGraphics', logo: '/assets/sponsors/qualigraphics.webp' }] }
   ],
   committeeYear: 2027,
   committee: [

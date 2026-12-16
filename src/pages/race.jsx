@@ -71,23 +71,20 @@ export default function Race() {
         </Grid>
       </Section>
 
-      <Section bg="var(--bg-sunken)" label="King of the Hill and awards">
-        <Grid min={320} gap={48}>
+      <Section bg="var(--bg-sunken)" id="awards" label="Awards">
+        <div><Eyebrow>New for {D.raceDateISO.slice(0, 4)}</Eyebrow><H2>The Dash Royal Court</H2></div>
+        <Lead>Win your race outright, or be the fastest up the hill. As the 5K turns back south on Edgefield Ave from Kessler Parkway, you hit a quarter-mile climb to Colorado Blvd. The fastest climbers in each division are crowned.</Lead>
+        <Grid min={300} gap={16}>{D.royalCourt.map((r) => (
+          <Card key={r.t} className="court"><Icon name={r.icon} size={36} color="var(--purple-500)" /><div><div className="court__t">{r.t}</div><Body>{r.d}</Body></div></Card>))}</Grid>
+        <div className="court-perks"><Icon name="crown" size={32} color="var(--ink-900)" /><p>All Dash Royal Court members receive a crown, a sash, and a ride in the Dash vehicle during the Go Oak Cliff Mardi Gras Parade.</p></div>
+        <Pending><Row gap={8}><Button variant="outline" size="sm" icon="map-pin" href="#">Hill segment</Button><Ph>CONFIRM: segment route URL</Ph></Row></Pending>
+        <Grid min={320} gap={48} style={{ alignItems: 'start' }}>
           <Stack gap={16}>
-            <Eyebrow>Just past halfway</Eyebrow>
-            <H2>King of the Hill</H2>
-            <Lead>As the 5K turns back south on Edgefield Ave from Kessler Parkway, you hit a quarter-mile climb to Colorado Blvd. Make it to the top faster than anyone else and get crowned King of the Hill.</Lead>
-            <Pending><Row gap={8}><Button variant="outline" size="sm" icon="map-pin" href="#">King of the Hill segment</Button><Ph>CONFIRM: segment route URL</Ph></Row></Pending>
-            <PhotoSlot desc="runners climbing Edgefield Ave, or the King of the Hill award" ratio="16/9" fallback={ph.medal} />
-          </Stack>
-          <Stack gap={16}>
-            <Eyebrow>Awards</Eyebrow>
-            <H2>Medals and trophies</H2>
-            <Body>The 5K is chip-timed. Medals go to the top three male and female finishers in each of nine age groups, announced at 12:45pm.</Body>
+            <H3>Age group medals</H3>
+            <Body>The 5K is chip-timed. Medals go to the 1st, 2nd, and 3rd place male and female finishers in each of nine age groups, announced at 12:45pm.</Body>
             <ul className="chips">{D.ageGroups.map((a) => <li key={a}>{a}</li>)}</ul>
-            <Body>The fastest climber on Edgefield takes the King of the Hill award.</Body>
-            <Ph>CONFIRM: 2027 age groups and award list</Ph>
           </Stack>
+          <PhotoSlot desc="Royal Court winners in crowns and sashes, or runners climbing Edgefield Ave" ratio="16/9" fallback={ph.medal} />
         </Grid>
       </Section>
 

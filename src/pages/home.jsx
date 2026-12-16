@@ -31,7 +31,7 @@ export default function Home() {
   const { Button, Icon, StatCounter, VideoEmbed, Testimonial, BeadDivider } = DS;
   const ph = D.photos;
   const ways = [
-    { icon: 'sprint', t: '5K', d: 'Chip-timed. Starts on Davis Street near the festival and winds through Kessler Park, with a King of the Hill climb on Edgefield Ave. Medals for the top three male and female runners in nine age groups.', c: 'var(--purple-500)' },
+    { icon: 'sprint', t: '5K', d: 'Chip-timed. Starts on Davis Street near the festival and winds through Kessler Park, with a King and Queen of the Hill climb on Edgefield Ave. Medals for the top three male and female runners in nine age groups, plus a new Dash Royal Court.', c: 'var(--purple-500)' },
     { icon: 'balloons', t: '1 mile fun run', d: 'Perfect for the little ones. It starts before the 5K so parents can do both.', c: 'var(--green-600)' },
     { icon: 'party-popper', t: 'Festival', d: 'Music, food trucks, a Kid Zone, fresh mimosas and craft beer, then the best view of the Go Oak Cliff Mardi Gras Parade.', c: 'var(--ink-900)' }
   ];
@@ -104,7 +104,7 @@ export default function Home() {
               <span className="logos__t">{t.name}</span>
             </li>)))}
         </ul>
-        <Ph>LOGOS NEEDED: Good Space, Methodist Dallas, Methodist Health, plus the full 2027 sponsor list as it fills</Ph>
+        <Ph>LOGOS NEEDED: The Eugene McDermott Foundation, Prism Health, Planet Fitness, Oak Cliff Pilates, KIJA Creative, Tide Laundromats</Ph>
         <Row><Button variant="outline" href={P.sponsors}>All sponsors</Button><Button href={P.sponsor}>Become a Sponsor</Button></Row>
       </Section>
 

@@ -38,6 +38,38 @@ export const Img = ({ p, ratio = '4/3', style, eager }) => (
 
 export const wallTiers = () => D.wall.map((t) => ({ ...t, sponsors: t.sponsors.filter((s) => REVIEW || !s.placeholder) }));
 
+/* Sponsors page wall: one row per level (levels sharing a `group` share a grid), with a "your logo here" tile
+   linking to any level still open. */
+export const SponsorWall = () => {
+  const rows = [];
+  wallTiers().forEach((t) => {
+    const last = rows[rows.length - 1];
+    if (t.group && last && last.name === t.group) last.tiers.push(t);
+    else rows.push({ name: t.group || t.name, size: t.size, captioned: !!t.group, tiers: [t] });
+  });
+  return (
+    <div className="wall">{rows.map((r) => (
+      <section key={r.name} className="wall__tier">
+        <h3 className="wall__h">{r.name}</h3>
+        <ul className={'wall__grid wall__grid--' + r.size}>{r.tiers.flatMap((t) => {
+          const cap = r.captioned && <span className="wall__t">{t.name}</span>;
+          const open = t.open && D.tiers.find((x) => x.slug === t.open);
+          const tiles = t.sponsors.map((s) => (
+            <li key={s.name} className="wall__i">{s.logo ? <img src={s.logo} alt={s.name} loading="lazy" decoding="async" /> : <span className="wall__n">{s.name}</span>}{cap}</li>));
+          if (open) tiles.push(
+            <li key={'open-' + t.name} className="wall__i wall__i--open">
+              <a href={P.tier(open.slug)} onClick={() => track('select_content', { content_type: 'sponsor_slot', item_id: open.slug })}>
+                <span className="wall__plus" aria-hidden="true">+</span>
+                <span className="wall__n">Your logo here</span>
+                <span className="wall__cta">{r.captioned ? open.name : t.sponsors.length ? 'Join this level' : 'Available'} · {open.price}</span>
+              </a>
+            </li>);
+          return tiles;
+        })}</ul>
+      </section>))}</div>
+  );
+};
+
 export const tierCardProps = (t) => ({ ...t, price: t.status === 'claimed' ? 'Claimed' : t.price, ctaLabel: 'Details', ctaHref: P.tier(t.slug) });
 
 /* Register button: always RunSignup, UTM tagged by location. */

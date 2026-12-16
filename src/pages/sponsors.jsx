@@ -1,15 +1,15 @@
 import React from 'react';
-import { DS, D, P, Layout, Section, H2, Lead, Body, Row, Ph, wallTiers } from '../shared.jsx';
+import { DS, P, Layout, Section, H2, Lead, Body, Row, Ph, SponsorWall } from '../shared.jsx';
 
 export default function Sponsors() {
-  const { PageBanner, Button, SponsorWall } = DS;
+  const { PageBanner, Button } = DS;
   return (
     <Layout active="sponsors">
       <PageBanner eyebrow="Thank you" title="Our sponsors" />
       <Section label="Current sponsors">
-        <Lead>The Dash would not happen without these businesses and families. Please thank them with your business.</Lead>
-        <SponsorWall tiers={wallTiers()} />
-        <Ph>CONFIRM: TLM full name and logo, Rafael Anchía logo, name and logo for Bronze sponsor s4.jpg, spelling Schenkel vs Schinkel (logo reads Schinkel)</Ph>
+        <Lead>Thank you to our 2027 sponsors. The Dash would not happen without these businesses and families. Please thank them with your business.</Lead>
+        <SponsorWall />
+        <Ph>LOGOS NEEDED: The Eugene McDermott Foundation, Prism Health, Planet Fitness, Oak Cliff Pilates, KIJA Creative, Tide Laundromats</Ph>
       </Section>
       <Section bg="var(--bg-sunken)" id="friends" label="Friends">
         <H2>Friends of the Dash</H2>
