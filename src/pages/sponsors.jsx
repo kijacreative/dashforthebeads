@@ -9,7 +9,7 @@ export default function Sponsors() {
       <Section label="Current sponsors">
         <Lead>Thank you to our 2027 sponsors. The Dash would not happen without these businesses and families. Please thank them with your business.</Lead>
         <SponsorWall />
-        <Ph>LOGOS NEEDED: The Eugene McDermott Foundation, Prism Health, Planet Fitness, Oak Cliff Pilates, KIJA Creative, Tide Laundromats</Ph>
+        <Ph>WEBSITES NEEDED: The Eugene McDermott Foundation, Jan Pruitt Family, Schinkel Properties</Ph>
       </Section>
       <Section bg="var(--bg-sunken)" id="friends" label="Friends">
         <H2>Friends of the Dash</H2>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { DS, D, P, Layout, Section, Eyebrow, H2, H3, Lead, Body, Grid, Stack, Row, Card, Ph, Img, PrimaryCTA, Updates, wallTiers } from '../shared.jsx';
+import { DS, D, P, Layout, Section, Eyebrow, H2, H3, Lead, Body, Grid, Stack, Row, Card, Ph, Img, PrimaryCTA, Updates, wallTiers, SponsorLink } from '../shared.jsx';
 import { QUICK_FACTS } from '../content.js';
 
 function Hero() {
@@ -100,11 +100,10 @@ export default function Home() {
         <ul className="logos">
           {wallTiers().flatMap((t) => t.sponsors.map((s) => (
             <li key={s.name} className={'logos__i logos__i--' + t.size}>
-              {s.logo ? <img src={s.logo} alt={s.name} loading="lazy" decoding="async" /> : <span className="logos__n">{s.name}</span>}
+              <SponsorLink s={s} />
               <span className="logos__t">{t.name}</span>
             </li>)))}
         </ul>
-        <Ph>LOGOS NEEDED: The Eugene McDermott Foundation, Prism Health, Planet Fitness, Oak Cliff Pilates, KIJA Creative, Tide Laundromats</Ph>
         <Row><Button variant="outline" href={P.sponsors}>All sponsors</Button><Button href={P.sponsor}>Become a Sponsor</Button></Row>
       </Section>
 

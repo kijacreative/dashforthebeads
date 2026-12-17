@@ -92,23 +92,23 @@ const D = {
     { slug: 'friends-of-the-dash', name: 'Friends of the Dash', price: '$250', benefits: ['2 race entries (5K or 1 mile)', 'Website recognition'] }
   ],
   // 2027 sponsor wall, in level order. `open` names the sponsor level a visitor can still claim: the wall shows a
-  // "your logo here" tile linking to that level's page. Sponsors without a `logo` show as name tiles until we get one.
+  // "your logo here" tile linking to that level's page. Sponsors without a `logo` show as name tiles; `url` makes the tile a link to their website.
   // Levels that share a `group` sit together in one grid on the sponsors page, each tile captioned with its level.
   wall: [
-    { name: 'Title Sponsor', size: 'presenting', sponsors: [{ name: 'Good Space', logo: '/assets/sponsors/good-space.webp' }] },
-    { name: 'Community Hero', size: 'hero', sponsors: [{ name: 'Methodist Health System', logo: '/assets/sponsors/methodist-health-system.webp' }, { name: 'The Eugene McDermott Foundation' }] },
+    { name: 'Title Sponsor', size: 'presenting', sponsors: [{ name: 'Good Space', logo: '/assets/sponsors/good-space.webp', url: 'https://goodspace.com/' }] },
+    { name: 'Community Hero', size: 'hero', sponsors: [{ name: 'Methodist Health System', logo: '/assets/sponsors/methodist-health-system.webp', url: 'https://www.methodisthealthsystem.org/' }, { name: 'The Eugene McDermott Foundation', logo: '/assets/sponsors/eugene-mcdermott-foundation.webp' }] },
     { name: 'Race Medal & Awards Sponsor', size: 'gold', group: 'Race sponsors', open: 'race-medal-awards', sponsors: [] },
     { name: 'Cup Sponsor', size: 'gold', group: 'Race sponsors', open: 'mimosa-bar-cup', sponsors: [] },
-    { name: 'Race Bib Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Prism Health' }] },
+    { name: 'Race Bib Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Prism Health North Texas', logo: '/assets/sponsors/prism-health.webp', url: 'https://www.phntx.org/' }] },
     { name: 'Bag Sponsor', size: 'gold', group: 'Race sponsors', open: 'bag', sponsors: [] },
     { name: 'Beads Sponsor', size: 'gold', group: 'Race sponsors', open: 'beads', sponsors: [] },
-    { name: 'King of the Hill Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Planet Fitness' }] },
-    { name: 'Packet Pickup Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Oak Cliff Brewing Co.', logo: '/assets/sponsors/oak-cliff-brewing.webp' }] },
-    { name: 'Race Start Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Jan Pruitt Family', logo: '/assets/sponsors/jan-pruitt-family.webp' }, { name: 'Oak Cliff Pilates' }] },
-    { name: 'Gold Level', size: 'gold', open: 'gold', sponsors: [{ name: 'Dallas Youth Sports', logo: '/assets/sponsors/dallas-youth-sports.webp' }, { name: 'KIJA Creative' }] },
-    { name: 'Silver Level', size: 'silver', open: 'silver', sponsors: [{ name: 'Republic Title', logo: '/assets/sponsors/republic-title.webp' }, { name: 'Blue Star Dumpsters', logo: '/assets/sponsors/blue-star-dumpsters.webp' }, { name: 'Schinkel Properties', logo: '/assets/sponsors/schinkel-properties.webp' }] },
-    { name: 'Bronze Level', size: 'silver', open: 'bronze', sponsors: [{ name: 'Gasper Law', logo: '/assets/sponsors/gasper-law.webp' }, { name: 'Tide Laundromats' }] },
-    { name: 'Friend of the Dash', size: 'silver', sponsors: [{ name: 'The Kessler Theater', logo: '/assets/sponsors/the-kessler.webp' }, { name: 'QualiGraphics', logo: '/assets/sponsors/qualigraphics.webp' }] }
+    { name: 'King of the Hill Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Planet Fitness', logo: '/assets/sponsors/planet-fitness.webp', url: 'https://www.planetfitness.com/' }] },
+    { name: 'Packet Pickup Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Oak Cliff Brewing Co.', logo: '/assets/sponsors/oak-cliff-brewing.webp', url: 'https://oakcliffbrewing.com/' }] },
+    { name: 'Race Start Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Jan Pruitt Family', logo: '/assets/sponsors/jan-pruitt-family.webp' }, { name: 'Oak Cliff Pilates', logo: '/assets/sponsors/oak-cliff-pilates.webp', url: 'https://www.oakcliffpilates.com/' }] },
+    { name: 'Gold Level', size: 'gold', open: 'gold', sponsors: [{ name: 'Dallas Youth Sports', logo: '/assets/sponsors/dallas-youth-sports.webp', url: 'https://www.dallasyouthsports.org/' }, { name: 'KIJA Creative', logo: '/assets/sponsors/kija-creative.webp', url: 'https://www.kijacreative.com/' }] },
+    { name: 'Silver Level', size: 'silver', open: 'silver', sponsors: [{ name: 'Republic Title', logo: '/assets/sponsors/republic-title.webp', url: 'https://www.republictitle.com/' }, { name: 'Blue Star Dumpsters', logo: '/assets/sponsors/blue-star-dumpsters.webp', url: 'https://bluestardumpsters.com/' }, { name: 'Schinkel Properties', logo: '/assets/sponsors/schinkel-properties.webp' }] },
+    { name: 'Bronze Level', size: 'silver', open: 'bronze', sponsors: [{ name: 'Gasper Law', logo: '/assets/sponsors/gasper-law.webp', url: 'https://www.gasperplan.com/' }, { name: 'Tide Laundromat Oak Cliff', logo: '/assets/sponsors/tide-laundromat.webp', url: 'https://www.tidelaundromat.com/dallas/oak-cliff' }] },
+    { name: 'Friend of the Dash', size: 'silver', sponsors: [{ name: 'The Kessler Theater', logo: '/assets/sponsors/the-kessler.webp', url: 'https://thekessler.org/' }, { name: 'QualiGraphics', logo: '/assets/sponsors/qualigraphics.webp', url: 'https://www.qualigraphics.com/' }] }
   ],
   committeeYear: 2027,
   committee: [

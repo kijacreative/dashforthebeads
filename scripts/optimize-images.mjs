@@ -29,7 +29,7 @@ async function sponsors() {
   for (const f of await fs.readdir(dir)) {
     if (!/\.(png|jpe?g|webp)$/i.test(f)) continue;
     const name = f.replace(/\.\w+$/, '');
-    const buf = await sharp(path.join(dir, f)).resize({ width: 600, height: 300, fit: 'inside', withoutEnlargement: true }).webp({ quality: 88, alphaQuality: 90 }).toBuffer();
+    const buf = await sharp(path.join(dir, f)).trim({ threshold: 12 }).resize({ width: 600, height: 300, fit: 'inside', withoutEnlargement: true }).webp({ quality: 88, alphaQuality: 90 }).toBuffer();
     await fs.writeFile(path.join(out, 'sponsors', name + '.webp'), buf);
     console.log('logo', name, Math.round(buf.length / 1024) + 'KB');
   }

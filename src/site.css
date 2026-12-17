@@ -194,8 +194,8 @@ img{height:auto}
 .wall__grid{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(var(--wmin,190px),1fr))}
 .wall__grid--presenting{--wmin:300px;--wh:120px}
 .wall__grid--hero{--wmin:260px;--wh:96px}
-.wall__grid--gold{--wmin:210px;--wh:72px}
-.wall__grid--silver{--wmin:180px;--wh:56px}
+.wall__grid--gold{--wmin:210px;--wh:84px}
+.wall__grid--silver{--wmin:180px;--wh:72px}
 .wall__i{background:#fff;border:1px solid var(--border-default);border-radius:var(--radius-md);min-height:calc(var(--wh,72px) + 36px);display:grid;place-items:center;padding:16px;text-align:center}
 .wall__i img{max-height:var(--wh,72px);max-width:100%;object-fit:contain}
 .wall__n{font-family:var(--font-display);font-weight:600;font-size:20px;text-transform:uppercase;letter-spacing:.02em;color:var(--ink-700);line-height:1.15}
@@ -208,3 +208,14 @@ img{height:auto}
 .wall__i:has(.wall__t){grid-template-rows:1fr auto;gap:10px}
 .wall__t{font-family:var(--font-display);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
 @media (max-width:600px){.wall__grid--gold,.wall__grid--silver{--wmin:140px}.wall__n{font-size:17px}}
+/* Sponsor tile: logo or name, linked to the sponsor's site, with a name tooltip on hover and focus. */
+.sp{position:relative;display:grid;place-items:center;width:100%;height:100%;text-decoration:none;border-radius:var(--radius-sm,6px)}
+.sp img{max-height:var(--wh,72px);max-width:100%;object-fit:contain;transition:transform .15s}
+.logos .sp img{max-height:64px}
+.logos__i--presenting .sp img,.logos__i--hero .sp img{max-height:84px}
+a.sp:hover img,a.sp:focus-visible img{transform:scale(1.04)}
+.sp::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);background:var(--ink-900);color:#fff;font:600 13px/1.3 var(--font-body);padding:6px 10px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s,transform .12s;z-index:5}
+.sp::before{content:"";position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink-900);opacity:0;transition:opacity .12s;z-index:5}
+.sp:hover::after,.sp:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.sp:hover::before,.sp:focus-visible::before{opacity:1}
+.sp:focus-visible{outline:3px solid var(--purple-500);outline-offset:6px}

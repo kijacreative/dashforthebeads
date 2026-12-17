@@ -38,6 +38,16 @@ export const Img = ({ p, ratio = '4/3', style, eager }) => (
 
 export const wallTiers = () => D.wall.map((t) => ({ ...t, sponsors: t.sponsors.filter((s) => REVIEW || !s.placeholder) }));
 
+/* A sponsor's logo (or name) with a name tooltip, linked to their website when we have one. */
+export const SponsorLink = ({ s }) => {
+  const mark = s.logo ? <img src={s.logo} alt={s.name} loading="lazy" decoding="async" /> : <span className="wall__n">{s.name}</span>;
+  if (!s.url) return <span className="sp" data-tip={s.name} tabIndex={0}>{mark}</span>;
+  return (
+    <a className="sp" data-tip={s.name + ' ↗'} href={s.url} target="_blank" rel="noopener" aria-label={s.name + ' (opens their website in a new tab)'}
+      onClick={() => track('click', { link_url: s.url, outbound: true, content_type: 'sponsor', item_id: s.name })}>{mark}</a>
+  );
+};
+
 /* Sponsors page wall: one row per level (levels sharing a `group` share a grid), with a "your logo here" tile
    linking to any level still open. */
 export const SponsorWall = () => {
@@ -55,7 +65,7 @@ export const SponsorWall = () => {
           const cap = r.captioned && <span className="wall__t">{t.name}</span>;
           const open = t.open && D.tiers.find((x) => x.slug === t.open);
           const tiles = t.sponsors.map((s) => (
-            <li key={s.name} className="wall__i">{s.logo ? <img src={s.logo} alt={s.name} loading="lazy" decoding="async" /> : <span className="wall__n">{s.name}</span>}{cap}</li>));
+            <li key={s.name} className="wall__i"><SponsorLink s={s} />{cap}</li>));
           if (open) tiles.push(
             <li key={'open-' + t.name} className="wall__i wall__i--open">
               <a href={P.tier(open.slug)} onClick={() => track('select_content', { content_type: 'sponsor_slot', item_id: open.slug })}>
