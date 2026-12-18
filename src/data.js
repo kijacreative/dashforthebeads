@@ -102,7 +102,7 @@ const D = {
   // Levels that share a `group` sit together in one grid on the sponsors page, each tile captioned with its level.
   wall: [
     { name: 'Title Sponsor', size: 'presenting', sponsors: [{ name: 'Good Space', logo: '/assets/sponsors/good-space.webp', url: 'https://goodspace.com/' }] },
-    { name: 'Community Hero', size: 'hero', sponsors: [{ name: 'Methodist Health System', logo: '/assets/sponsors/methodist-health-system.webp', url: 'https://www.methodisthealthsystem.org/' }, { name: 'Methodist Dallas Medical Center', logo: '/assets/sponsors/methodist-dallas.webp', url: 'https://www.methodisthealthsystem.org/methodist-dallas-medical-center' }, { name: 'The Eugene McDermott Foundation', logo: '/assets/sponsors/eugene-mcdermott-foundation.webp' }] },
+    { name: 'Community Hero', size: 'hero', sponsors: [{ name: 'Methodist Health System', logo: '/assets/sponsors/methodist-health-system.webp', url: 'https://www.methodisthealthsystem.org/' }, { name: 'Methodist Dallas Medical Center', logo: '/assets/sponsors/methodist-dallas.webp?v=2', url: 'https://www.methodisthealthsystem.org/methodist-dallas-medical-center' }, { name: 'The Eugene McDermott Foundation', logo: '/assets/sponsors/eugene-mcdermott-foundation.webp?v=2' }] },
     { name: 'Race Medal & Awards Sponsor', size: 'gold', group: 'Race sponsors', open: 'race-medal-awards', sponsors: [] },
     { name: 'Cup Sponsor', size: 'gold', group: 'Race sponsors', open: 'mimosa-bar-cup', sponsors: [] },
     { name: 'Race Bib Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Prism Health North Texas', logo: '/assets/sponsors/prism-health.webp', url: 'https://www.phntx.org/' }] },
