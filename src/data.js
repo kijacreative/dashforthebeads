@@ -44,6 +44,12 @@ const D = {
     { time: '12:45pm', title: 'Awards announced', detail: 'Top three male and female in each age group.' },
     { time: '1:00pm', title: 'Oak Cliff Mardi Gras Parade', detail: 'DJ ends.' }
   ],
+  // Course maps on MapMyRun.
+  routes: {
+    fiveK: 'https://www.mapmyrun.com/routes/view/6625490228',
+    funRun: 'https://www.mapmyrun.com/routes/view/6614790569',
+    hill: 'https://www.mapmyrun.com/routes/view/6642399846'
+  },
   ageGroups: ['10 and under', '11 to 13', '14 to 17', '18 to 24', '25 to 29', '30 to 39', '40 to 49', '50 to 59', '60+'],
   // New for 2027. Every Royal Court member gets a crown, sash, and a ride in the Dash vehicle in the parade.
   royalCourt: [
@@ -77,7 +83,7 @@ const D = {
   // 2027 sponsorship sheet. Every paid level also gets the sponsor benefits below; purple levels ($7,500 and up) get prominent tee shirt placement.
   tiers: [
     { slug: 'presenting', name: 'Presenting Sponsor', price: '$20,000', status: 'claimed', claimedBy: 'Good Space', benefits: ['Event naming rights', 'Your logo on all Dash promotions and signage', 'Prominent signage facing the parade', 'Private party area for the parade', 'Private party area in the tent/venue', ...sponsorPerks(true)] },
-    { slug: 'community-hero', name: 'Community Hero', price: '$10,000', status: 'claimed', claimedBy: 'Methodist Health System and The Eugene McDermott Foundation', benefits: ['Premier vendor spot in festival', 'Prominent signage facing the race', 'Preferred bleacher seating for four', '15 race entries (5K or 1 mile)', ...sponsorPerks(true)] },
+    { slug: 'community-hero', name: 'Community Hero', price: '$10,000', status: 'claimed', claimedBy: 'Methodist Health System, Methodist Dallas Medical Center, and The Eugene McDermott Foundation', benefits: ['Premier vendor spot in festival', 'Prominent signage facing the race', 'Preferred bleacher seating for four', '15 race entries (5K or 1 mile)', ...sponsorPerks(true)] },
     { slug: 'race-medal-awards', name: 'Race Medal & Awards Sponsor', price: '$7,500', featured: true, benefits: ['Your logo on all distributed race medals', 'Your logo on all qualifying awards', 'Vendor spot in festival', 'Preferred bleacher seating for four', '10 race entries (5K or 1 mile)', ...sponsorPerks(true)] },
     { slug: 'mimosa-bar-cup', name: 'Mimosa Bar & Cup Sponsor', price: '$7,500', benefits: ['Your logo on the banner at the Mimosa Bar', 'Your logo on all distributed Dash cups', 'Vendor spot in festival', 'Preferred bleacher seating for four', '10 race entries (5K or 1 mile)', ...sponsorPerks(true)] },
     { slug: 'race-bibs', name: 'Bib Sponsor', price: '$5,000', status: 'claimed', claimedBy: 'Prism Health', benefits: ['Your logo on all Dash race bibs for the 5K and 1 mile', 'Vendor spot in festival', 'Bleacher seating for two', '8 race entries (5K or 1 mile)', ...sponsorPerks()] },
@@ -96,7 +102,7 @@ const D = {
   // Levels that share a `group` sit together in one grid on the sponsors page, each tile captioned with its level.
   wall: [
     { name: 'Title Sponsor', size: 'presenting', sponsors: [{ name: 'Good Space', logo: '/assets/sponsors/good-space.webp', url: 'https://goodspace.com/' }] },
-    { name: 'Community Hero', size: 'hero', sponsors: [{ name: 'Methodist Health System', logo: '/assets/sponsors/methodist-health-system.webp', url: 'https://www.methodisthealthsystem.org/' }, { name: 'The Eugene McDermott Foundation', logo: '/assets/sponsors/eugene-mcdermott-foundation.webp' }] },
+    { name: 'Community Hero', size: 'hero', sponsors: [{ name: 'Methodist Health System', logo: '/assets/sponsors/methodist-health-system.webp', url: 'https://www.methodisthealthsystem.org/' }, { name: 'Methodist Dallas Medical Center', logo: '/assets/sponsors/methodist-dallas.webp', url: 'https://www.methodisthealthsystem.org/methodist-dallas-medical-center' }, { name: 'The Eugene McDermott Foundation', logo: '/assets/sponsors/eugene-mcdermott-foundation.webp' }] },
     { name: 'Race Medal & Awards Sponsor', size: 'gold', group: 'Race sponsors', open: 'race-medal-awards', sponsors: [] },
     { name: 'Cup Sponsor', size: 'gold', group: 'Race sponsors', open: 'mimosa-bar-cup', sponsors: [] },
     { name: 'Race Bib Sponsor', size: 'gold', group: 'Race sponsors', sponsors: [{ name: 'Prism Health North Texas', logo: '/assets/sponsors/prism-health.webp', url: 'https://www.phntx.org/' }] },
@@ -108,7 +114,7 @@ const D = {
     { name: 'Gold Level', size: 'gold', open: 'gold', sponsors: [{ name: 'Dallas Youth Sports', logo: '/assets/sponsors/dallas-youth-sports.webp', url: 'https://www.dallasyouthsports.org/' }, { name: 'KIJA Creative', logo: '/assets/sponsors/kija-creative.webp', url: 'https://www.kijacreative.com/' }] },
     { name: 'Silver Level', size: 'silver', open: 'silver', sponsors: [{ name: 'Republic Title', logo: '/assets/sponsors/republic-title.webp', url: 'https://www.republictitle.com/' }, { name: 'Blue Star Dumpsters', logo: '/assets/sponsors/blue-star-dumpsters.webp', url: 'https://bluestardumpsters.com/' }, { name: 'Schinkel Properties', logo: '/assets/sponsors/schinkel-properties.webp' }] },
     { name: 'Bronze Level', size: 'silver', open: 'bronze', sponsors: [{ name: 'Gasper Law', logo: '/assets/sponsors/gasper-law.webp', url: 'https://www.gasperplan.com/' }, { name: 'Tide Laundromat Oak Cliff', logo: '/assets/sponsors/tide-laundromat.webp', url: 'https://www.tidelaundromat.com/dallas/oak-cliff' }] },
-    { name: 'Friend of the Dash', size: 'silver', sponsors: [{ name: 'The Kessler Theater', logo: '/assets/sponsors/the-kessler.webp', url: 'https://thekessler.org/' }, { name: 'QualiGraphics', logo: '/assets/sponsors/qualigraphics.webp', url: 'https://www.qualigraphics.com/' }] }
+    { name: 'Friend of the Dash', size: 'silver', open: 'friends-of-the-dash', sponsors: [{ name: 'The Kessler Theater', logo: '/assets/sponsors/the-kessler.webp', url: 'https://thekessler.org/' }, { name: 'QualiGraphics', logo: '/assets/sponsors/qualigraphics.webp', url: 'https://www.qualigraphics.com/' }] }
   ],
   committeeYear: 2027,
   committee: [

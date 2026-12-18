@@ -1,16 +1,16 @@
 import React from 'react';
-import { DS, D, P, Layout, Section, Eyebrow, H2, H3, Lead, Body, Grid, Stack, Row, Card, Ph, Pending, PhotoSlot, RegisterButton, PrimaryCTA, Updates, Faq } from '../shared.jsx';
+import { DS, D, P, Layout, Section, Eyebrow, H2, H3, Lead, Body, Grid, Stack, Row, Card, Ph, PhotoSlot, RegisterButton, PrimaryCTA, Updates, Faq } from '../shared.jsx';
 import { RACE_FAQ, QUICK_FACTS } from '../content.js';
 
 export default function Race() {
   const { PageBanner, Button, Icon, Schedule } = DS;
   const ph = D.photos;
   const Info = ({ icon, t, children }) => (<div className="info"><Icon name={icon} size={24} color="var(--purple-500)" /><div><div className="info__t">{t}</div><div className="info__d">{children}</div></div></div>);
-  const Route = ({ t, d, slot, photo }) => (
+  const Route = ({ t, d, slot, photo, href, label }) => (
     <Card>
       <PhotoSlot desc={slot} ratio="4/3" fallback={photo} />
       <H3>{t}</H3><Body>{d}</Body>
-      <Pending><Row gap={8}><Button variant="outline" size="sm" icon="map-pin" href="#">Route link</Button><Ph>CONFIRM: RunSignup or Strava route URL</Ph></Row></Pending>
+      <div><Button variant="outline" size="sm" icon="map-pin" iconRight="external-link" href={href}>{label}</Button></div>
     </Card>
   );
   return (
@@ -66,8 +66,8 @@ export default function Race() {
         <div><Eyebrow>Course maps</Eyebrow><H2>Routes</H2></div>
         <Lead>Routes can change from year to year as we work to keep the race convenient for patrons, business owners, and Oak Cliff residents. Check here before race day.</Lead>
         <Grid min={300} gap={24}>
-          <Route t="5K" d="Davis Street through Kessler Park and back, with the King of the Hill climb just past halfway." slot="5K route map image" photo={ph.corral} />
-          <Route t="1 mile fun run" d="A short, flat loop near the festival. Starts at 10:30am, before the 5K." slot="1-mile Fun Run route map image" photo={ph.laugh} />
+          <Route t="5K" d="Davis Street through Kessler Park and back, with the King of the Hill climb just past halfway." slot="5K route map image" photo={ph.corral} href={D.routes.fiveK} label="View the 5K route" />
+          <Route t="1 mile fun run" d="A short, flat loop near the festival. Starts at 10:30am, before the 5K." slot="1-mile Fun Run route map image" photo={ph.laugh} href={D.routes.funRun} label="View the Fun Run route" />
         </Grid>
       </Section>
 
@@ -77,7 +77,7 @@ export default function Race() {
         <Grid min={300} gap={16}>{D.royalCourt.map((r) => (
           <Card key={r.t} className="court"><Icon name={r.icon} size={36} color="var(--purple-500)" /><div><div className="court__t">{r.t}</div><Body>{r.d}</Body></div></Card>))}</Grid>
         <div className="court-perks"><Icon name="crown" size={32} color="var(--ink-900)" /><p>All Dash Royal Court members receive a crown, a sash, and a ride in the Dash vehicle during the Go Oak Cliff Mardi Gras Parade.</p></div>
-        <Pending><Row gap={8}><Button variant="outline" size="sm" icon="map-pin" href="#">Hill segment</Button><Ph>CONFIRM: segment route URL</Ph></Row></Pending>
+        <div><Button variant="outline" size="sm" icon="map-pin" iconRight="external-link" href={D.routes.hill}>View the hill segment</Button></div>
         <Grid min={320} gap={48} style={{ alignItems: 'start' }}>
           <Stack gap={16}>
             <H3>Age group medals</H3>
